@@ -6,8 +6,8 @@ Agent skills that take a 3D asset from an idea or concept art to a rigged, anima
 
 | Skill | Role |
 |---|---|
-| `agentic-modeling-workflow` | The entry point. Sets the stages and approvals, picks the skill for each stage, and settles conflicts between them |
-| `tripo-character-pipeline` | Reference art, generation with cost approval, inspecting downloads, the handoff to Blender |
+| `agentic-modeling-workflow` | The entry point. Sets the stages and checks, for unattended or reviewed work, picks the skill for each stage, and settles conflicts between them |
+| `tripo-character-pipeline` | Reference art, generation within a credit budget, inspecting downloads, the handoff to Blender |
 | `blender-working-practices` | How to build, smooth and judge modelling that a person reviews |
 | 28 `blender-*` skills | Specialist Blender work with headless tools: retopology, baking, rigging, shape keys, animation, export and more |
 

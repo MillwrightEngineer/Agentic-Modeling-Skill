@@ -5,19 +5,26 @@ description: Use when asked to produce a whole 3D asset rather than do one opera
 
 # Agentic modelling workflow
 
-**Core principle:** agree the end state and the stages first, then do one stage at a time, each with its own file, check and approval. This skill sets the order and settles conflicts. The specialist skills do the work.
+**Core principle:** agree the end state and the stages first, then do one stage at a time, each with its own file and check. This skill sets the order and settles conflicts. The specialist skills do the work.
 
 For a single operation (one bake, one export, one render), skip this and go to the specialist through `blender-core`.
 
+## Reviewed or unattended
+
+- **Unattended (the default):** the agent delivers the finished asset without check-ins. Write the brief, with every assumption, to `brief.md` beside the asset and proceed. Paid generation runs under the budget rule in `tripo-character-pipeline`. At each stage run the check in `references/stage-map.md`, save the standard renders, and go on when it passes. Two fix attempts in Blender per stage (paid second attempts follow the budget rule); then record the fault and go on, or stop if later stages depend on it. Wherever these skills say "ask", "offer", "agree", "approved" or "tell the user", unattended that means: decide, write the choice and the reason in `brief.md`, and check the result yourself.
+- **Reviewed:** a person asked to approve stages or is giving feedback on results. Ask the questions below once, then show each stage and wait for a yes before the next, as in `blender-working-practices`.
+
+Something only a person can supply (a sign-in, art that does not exist, a choice the brief leaves open with no safe default) is reported once, in the task's own channel and in the final report, with what is needed; everything that does not depend on it continues.
+
 ## First message
 
-Ask everything once, then state the plan:
+Reviewed: ask everything once, then state the plan. Unattended: answer these yourself in `brief.md`:
 
 - What the asset must do (static, body animation, talking face) and where it runs (engine, platform, budget).
 - What exists already: art, generated files, measurements. Which source wins when they disagree.
 - Generate or model (table below), the parts list, and the stage list.
 - Rig route (below). On the Blender rig route every clip needs a source: an animation take (BVH, Mixamo) from the user, or agreement to key it by hand.
-- Cost: a rough total from list prices for any paid generation, labelled as an estimate, naming the steps with no listed price. Exact figures come at each paid step.
+- Cost: a rough total from list prices for any paid generation, labelled as an estimate, naming the steps with no listed price. Exact figures come at each paid step. Unattended, state the budget.
 
 If the brief already answers these, state your reading and proceed.
 
@@ -34,12 +41,12 @@ If the brief already answers these, state your reading and proceed.
 
 `references/stage-map.md` lists the skill, tool and check for each stage. The numbers are this skill's own; other skills number their stages differently, so refer to stages by name.
 
-1. **Brief** and stage plan, approved.
+1. **Brief** and stage plan.
 2. **Reference art** agreed. Parts that must move or be swapped are separate.
-3. **Generate**, with approval before each paid stage.
+3. **Generate**, within the budget.
 4. **Inspect** every file before planning work on it.
 5. **Assign roles:** reference, working mesh, or a parametric base.
-6. **Model and clean** to final topology. Shape approved in plain grey.
+6. **Model and clean** to final topology. Shape checked (or approved, when reviewed) in plain grey.
 7. **UVs and texture.** Texturing may wait until after rigging if asked, because it does not change topology.
 8. **Rig the body.**
 9. **Face:** shape keys, after the rig is final.
@@ -65,7 +72,7 @@ A talking face takes the Blender rig. Tripo's rig returns a triangulated file sp
 
 - One new file per stage. Originals and downloads are never edited.
 - Change only what was named.
-- Show the result and wait for approval before the next stage. A character gets a stop at every stage. A simple prop gets three: blockout, finished model, exported file.
+- Reviewed: show the result and wait for approval before the next stage. A character gets a stop at every stage. A simple prop gets three: blockout, finished model, exported file. Unattended: the stage check replaces the approval, and its renders are kept for the final report.
 - Report what is still wrong and what was not tested. Engine-side work (animation trees, LOD groups, lip-sync drivers, collision setup) is outside these skills: say "not tested in the engine" unless it was.
 
 ## Where the skills disagree
@@ -80,7 +87,7 @@ A talking face takes the Blender rig. Tripo's rig returns a triangulated file sp
 | Rig or face first? | Final topology, then body rig, then shape keys. Keys added before an upload to Tripo's rig may not come back, and any topology change afterwards discards both. |
 | Walk from Tripo or Blender? | Tripo presets on the Tripo rig route. On the Blender route, `blender-animation`: its `retarget` tool needs a source rig with motion (an imported BVH, Mixamo take or other animated armature in the blend), so ask for one or agree to hand-keying. |
 | Review renders? | Plain grey with raking light, as `blender-working-practices` describes. `review_shots` adds quick multi-angle coverage; it does not replace the close views. |
-| UVs before or after bevels? | Mark seams on the simple cage before the bevel stack; unwrap and pack after the shape is approved. |
+| UVs before or after bevels? | Mark seams on the simple cage before the bevel stack; unwrap and pack after the shape is final. |
 
 ## Gaps to plan for
 
@@ -91,6 +98,7 @@ No skill builds these, so give each its own stage under `blender-working-practic
 | Mistake | Instead |
 |---|---|
 | Starting work in the first skill that matches a keyword | Write the stage list first |
-| One approval for the whole job | One per stage, and one per paid step |
+| Unattended work with no record | `brief.md`, a render and check per stage, `spend_log.md`, and a final report of what is wrong or untested |
+| Stopping to ask when unattended | Decide, write the assumption in `brief.md`, go on |
 | Rigging, then fixing the mesh | Finish and approve the shape first |
 | Reporting "done" after export | Re-import the file and report what was and was not checked |

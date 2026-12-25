@@ -18,7 +18,7 @@ description: Use when generating, downloading, rigging, animating or converting 
 
 Stage numbers are this skill's own.
 
-Use the official `tripo` MCP tools (`tripo_plan`, `tripo_multiview_to_3d`, `tripo_rig_check`, ...) or the official `tripo` CLI. Before the first cost gate, run `tripo whoami`. If signed out, ask whether the account is international (`ov`) or China (`cn`), run `tripo login --region <ov|cn> --no-wait`, relay the page and code, and rerun the same command to finish. Never ask for a key in chat. Send art and keys to no third-party proxy or "free credits" endpoint.
+Use the official `tripo` MCP tools (`tripo_plan`, `tripo_multiview_to_3d`, `tripo_rig_check`, ...) or the official `tripo` CLI. Before the first paid step, run `tripo whoami`. Signed out with a person present: ask whether the account is international (`ov`) or China (`cn`), run `tripo login --region <ov|cn> --no-wait`, relay the page and code, and rerun the same command to finish. Signed out with nobody to approve the sign-in: report "Tripo sign-in needed" and continue with whatever needs no Tripo call. Never ask for a key in chat. Send art and keys to no third-party proxy or "free credits" endpoint.
 
 ## Stage 1: Reference art
 
@@ -34,9 +34,18 @@ Agree the art before any 3D generation; every later fault is cheaper to fix here
 
 Read `references/generation.md` for models, prices and tested commands.
 
-**The tools will not ask for you.** Run by an agent, the CLI confirms automatically: any paid command without `--dry-run` spends at once, and so do `tripo redo` and the MCP generation tools. This gate is the only check.
+**The tools will not ask for you.** Run by an agent, the CLI confirms automatically: any paid command without `--dry-run` spends at once, and so do `tripo redo` and the MCP generation tools. The rules below are the only check.
 
-**Cost gate, once per paid stage.** The stages are pose image, views, 3D generation, texture, rig (with its rig-check), animation, and mesh processing. Similar items in one stage, such as body, beard and hammer, share a gate if each is listed with its price. Before each stage, show:
+**Spending is authorised by a budget.** Work to a budget in credits and do not stop to ask before each paid step. The budget is, in order: the figure in the request or task, the project's instructions, `TRIPO_BUDGET_CREDITS`, else 500 credits per asset, where one asset is the deliverable with all its parts. Under the budget:
+
+- Before each paid step, get the estimate (`--dry-run`, or the list price in `references/generation.md`) and read the balance. Run the step only if spent + estimate fits the budget and the balance.
+- A task with no listed price (each image, each rig-check, each rig, each animation clip) counts as 50 credits until measured. Read the balance before and after every step and use the real cost from then on.
+- Record each step in `spend_log.md` beside the asset: step, model, estimate, real cost, balance after, task id.
+- Plan the whole job against the budget first, and choose free Blender work for parts that would not fit.
+- One paid second attempt per stage at most, counted against the budget, and only after changing the input or the model. Never loop `tripo redo`.
+- Budget or balance too small for the next step: stop paid work, finish what Blender can finish, and report what is missing and what it would cost. Do not exceed the budget.
+
+**When a person asks to approve spending,** show this before each paid stage and wait for a yes:
 
 ```
 Step:      what will run, with which model
@@ -45,9 +54,7 @@ Balance:   N credits
 If it disappoints: what we would do next (no automatic re-roll)
 ```
 
-Wait for a yes. "I'm in a hurry" or "just do it" does not cover a step whose price has not been shown. A step with no estimate needs its own yes that names it as unpriced, with the pricing page linked. Unpriced items of one kind, such as three part images or a rig-check with its rig, may share that yes if each is named. Read the balance before and after and report what it really cost before the next step. Show the preview after each stage; a second attempt or another model is a new gate.
-
-**In a hurry:** put every question, the part list and the whole-job total (naming the unpriced steps) in the first message. Then each gate is a one-word reply.
+Either way, report the total spent at the end, with the log.
 
 ## Stage 3: Look inside every file
 
@@ -84,7 +91,7 @@ Read `references/blender-handoff.md` for import, defects and the checks before r
 
 For a whole asset, `agentic-modeling-workflow` sets the stage order and settles conflicts between skills. If installed, use these skills for the work itself: `blender-working-practices` (stages, review, build method), `blender-character-rigging`, `blender-facial-shapekeys`, `blender-texture-baking`, `blender-export-pipelines`.
 
-Keep downloads read-only. Save one new file per stage and wait for approval before the next.
+Keep downloads read-only. Save one new file per stage. Whether a person approves each stage is set by `agentic-modeling-workflow` ("Reviewed or unattended").
 
 ## Animating an existing file
 
@@ -98,8 +105,9 @@ Keep downloads read-only. Save one new file per stage and wait for approval befo
 | Mistake | Instead |
 |---|---|
 | Picking the HD file because it looks best | Compare plain grey, same camera, then assign jobs |
-| Decimating the HD to get a working mesh | Use the Smart Mesh. Tripo's `mesh decimate` needs a gate, a file under 150 MB, and by default stops at 20,000 triangles or 10,000 quads |
+| Decimating the HD to get a working mesh | Use the Smart Mesh. Tripo's `mesh decimate` is a paid step, needs a file under 150 MB, and by default stops at 20,000 triangles or 10,000 quads |
 | Wrapping an old head onto a new Smart Mesh | Recover the Smart Mesh's own quads |
 | Smoothing across fused thighs, armpits or straps | Cut and cap, or change to a base mesh |
-| Asking once for the whole chain | One gate per paid stage |
+| Spending with no estimate, log or limit | Estimate, check the budget, run, log the real cost |
+| Re-rolling until it looks right | One second attempt per stage, with a changed input |
 | Setting `export_orientation` at generation | Set it on the final `convert` |

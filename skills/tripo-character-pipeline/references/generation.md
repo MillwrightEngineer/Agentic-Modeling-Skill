@@ -18,7 +18,7 @@ Checked 2026-12-24 against `tripo-cli` 0.11.6. Models and prices change: confirm
 
 ## Tested commands
 
-`--dry-run --json` plans offline with no credits. Remove it only after the cost gate. It exists on `make` and `model texture` only.
+`--dry-run --json` plans offline with no credits. Remove it once the estimate fits the budget (SKILL.md, Stage 2). It exists on `make` and `model texture` only.
 
 ```bash
 # Working mesh from four views (names containing front/back/left/right are recognised)
@@ -45,7 +45,7 @@ tripo generate image-to-image art.png --prompt "same character, full body, front
 tripo generate image-to-multiview @pose --name views
 ```
 
-These cost credits and have no dry run. Approve the picture before the multiview, and the multiview before 3D.
+These cost credits and have no dry run. Check the picture before the multiview, and the multiview before 3D: a fault costs least to fix at the earliest step.
 
 To build from the views, pass the downloaded image files to `make` as above, naming them front/back/left/right: that route has a dry run. `tripo generate multiview-to-model @views` takes the task directly but has none.
 
