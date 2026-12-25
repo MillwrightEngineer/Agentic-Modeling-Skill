@@ -86,6 +86,12 @@ CASES = [
     ("draw ink contours with Grease Pencil Line Art", "blender-stylized-npr"),
     ("bake curvature and thickness from the high-poly source", "blender-texture-baking"),
     ("plan a complete baked prop with LODs from blockout through handoff", "blender-core"),
+    ("build me a whole game-ready sword prop from concept to export", "agentic-modeling-workflow"),
+    ("which skill comes first for a character made from a downloaded model", "agentic-modeling-workflow"),
+    ("my sculpt looks choppy and pitted after voxel remesh, how do i fix it", "blender-working-practices"),
+    ("smooth and rebuild this mesh, it looks blocky compared to the reference", "blender-working-practices"),
+    ("generate a character with the tripo cli and download the glb", "tripo-character-pipeline"),
+    ("the tripo rigged download has no skeleton, clean it up in blender", "tripo-character-pipeline"),
 ]
 
 
