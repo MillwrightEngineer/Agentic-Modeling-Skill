@@ -38,20 +38,13 @@ tripo model texture character.glb --texture-quality detailed \
 
 Other list prices: texture 10 (standard), 20 (detailed), 30 (extreme); `mesh decimate` 10 to 40 (v2.0 and v3.0 give 500 to 20,000 triangles or up to 10,000 quads; v1.0 goes higher but does not bake textures); `mesh uv` 20 with at most 80,000 triangles in. Rig, rig-check, animation and image prices are not shown by the CLI: say so, and point to the pricing page ([international](https://developers.tripo3d.ai/en/pricing), [China](https://developers.tripo3d.com/zh/pricing)).
 
-## Art steps
+## Reference views
 
-```bash
-tripo generate image-to-image art.png --prompt "same character, full body, front view, T-pose, empty hands, bald, clean-shaven, plain close-fitting clothes, plain background" --name pose
-tripo generate image-to-multiview @pose --name views
-```
-
-These cost credits and have no dry run. Check the picture before the multiview, and the multiview before 3D: a fault costs least to fix at the earliest step.
-
-To build from the views, pass the downloaded image files to `make` as above, naming them front/back/left/right: that route has a dry run. `tripo generate multiview-to-model @views` takes the task directly but has none.
+Generation always starts from four supplied images: front, back, left and right (SKILL.md, Stage 1). Name the files front/back/left/right and pass them to `make` as above; that route has a dry run. Do not use `text-to-model`, `image-to-image` or `image-to-multiview`: text and single-image generation are unreliable, and views an agent invents disagree with each other.
 
 ## Separate parts
 
-One isolated image per part, on a plain background, with nothing wearing or holding it. For example: "only the beard from this character, front view, no face, plain background". Each part is its own paid image and paid 3D generation, so list them all in the total. Simple parts, such as an apron or a hammer, are often quicker to model in Blender for no credits: offer that.
+Each generated part needs its own four supplied views, on a plain background, with nothing wearing or holding it. Each part is its own paid 3D generation, so list them all against the budget. Simple parts, such as an apron or a hammer, are often quicker to model in Blender for no credits: offer that.
 
 Set `face_limit` per part, well below the body's.
 

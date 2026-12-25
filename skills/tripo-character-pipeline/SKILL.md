@@ -22,12 +22,14 @@ Use the official `tripo` MCP tools (`tripo_plan`, `tripo_multiview_to_3d`, `trip
 
 ## Stage 1: Reference art
 
-Agree the art before any 3D generation; every later fault is cheaper to fix here.
+**Four supplied views, or no generation.** Every generated asset, and every part generated on its own, starts from four images: front, back, left and right. The person who owns the job supplies them. Never generate from text or from a single image, and never make the missing views yourself (no `text-to-model`, `image-to-image` or `image-to-multiview`). A view is missing: do not generate that part, report exactly which views of which part are needed, and carry on with work that does not depend on it.
+
+Check the art before any 3D generation; every later fault is cheaper to fix here.
 
 - Full body, T- or A-pose, arms clear of the torso, legs apart, fingers separate, mouth closed unless an open one is needed.
 - **Separate what must move or be replaced.** Generate the body bald and clean-shaven in close-fitting plain clothing. Make hair, beard, apron, cloak, armour and hand props as their own models. Anything generated together comes back as one fused shell.
 - Plan the parts now: what each is, how it will attach, and the total cost (`references/generation.md`, "Separate parts").
-- For 2 to 4 views, check they agree with each other. Generated side views are often turned a few degrees and drawn at a different scale.
+- Check the four views agree in pose, scale and detail. A side view turned a few degrees or drawn at another scale gives a skewed model: report it and ask for a corrected view before spending on it.
 - Ask what the character must do (static, body animation, talking face) and where it will run. That decides the models below.
 
 ## Stage 2: Generate
@@ -53,6 +55,8 @@ Estimate:  N credits, or "no estimate available"
 Balance:   N credits
 If it disappoints: what we would do next (no automatic re-roll)
 ```
+
+**Back into Tripo after clean-up.** A model or part cleaned in Blender may go back for a paid step: `model texture` (from the supplied front image, not a text prompt), `mesh uv`, `mesh decimate`, or `anim rig`. Each counts against the same budget. An uploaded file is rescaled (`references/generation.md` gives the limits), so record the scale, inspect what comes back, and save it as a new file.
 
 Either way, report the total spent at the end, with the log.
 

@@ -6,7 +6,7 @@ Tools run through `blender-core`:
 | Stage | Skill | Tools | Check before moving on |
 |---|---|---|---|
 | 1 Brief | this skill | | Stage list and budget written down (approved, when reviewed) |
-| 2 Reference art | `tripo-character-pipeline` | | Views agree; pose clear; parts separate |
+| 2 Reference art | `tripo-character-pipeline` | | Four supplied views per generated part; views agree; pose clear; parts separate |
 | 3 Generate | `tripo-character-pipeline` | `tripo` CLI or MCP | Estimate fits the budget; real cost logged; preview checked |
 | 4 Inspect | `tripo-character-pipeline`, `blender-asset-qa` | `inspect_glb.py`, `inspect_in_blender.py`, `qa_check`, `review_shots` | Skeleton, UVs, textures, loose pieces and fused parts reported |
 | 5 Assign roles | `tripo-character-pipeline` | | Each file has one job; authority agreed per feature |

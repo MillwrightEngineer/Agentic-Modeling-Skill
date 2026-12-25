@@ -42,7 +42,7 @@ If the brief already answers these, state your reading and proceed.
 `references/stage-map.md` lists the skill, tool and check for each stage. The numbers are this skill's own; other skills number their stages differently, so refer to stages by name.
 
 1. **Brief** and stage plan.
-2. **Reference art** agreed. Parts that must move or be swapped are separate.
+2. **Reference art:** four supplied views (front, back, left, right) for each generated part. Never generate from text or one image. Parts that must move or be swapped are separate.
 3. **Generate**, within the budget.
 4. **Inspect** every file before planning work on it.
 5. **Assign roles:** reference, working mesh, or a parametric base.
